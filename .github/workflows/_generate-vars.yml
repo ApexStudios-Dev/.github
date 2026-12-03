@@ -42,13 +42,17 @@ jobs:
         id: runner
         shell: bash
         run: |
-          if [[ "$USE_SELF_RUNNER" == "true" ]]; then
-            echo runner="self-hosted" >> "$GITHUB_OUTPUT"
-          else
-            echo runner="ubuntu-latest" >> "$GITHUB_OUTPUT"
+          runner="ubuntu-latest"
+          if [[ "$USE_SELF_RUNNER" == "true" ]] && [[ "$REPO_OWNER" == "ApexStudios-Dev" ]] && [[ "$IS_PRIVATE" == "true" || "$EVENT_NAME" != pull_request* ]]; then
+            runner="zenith"
           fi
+          echo "runner=$runner" >> "$GITHUB_OUTPUT"
         env:
           USE_SELF_RUNNER: ${{ inputs.use-self-runner }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          IS_PRIVATE: ${{ github.event.repository.private }}
+          EVENT_NAME: ${{ github.event_name }}
+
 
       - name: Print Outputs
         run: |

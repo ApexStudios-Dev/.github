@@ -12,8 +12,8 @@ runs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v6.1.0
       with:
-        cache-disabled: ${{ !inputs.use-gradle-cache }}
-        cache-read-only: ${{ !inputs.use-gradle-cache }}
+        cache-disabled: ${{ inputs.use-gradle-cache != 'true' }}
+        cache-read-only: ${{ inputs.use-gradle-cache != 'true' }}
         cache-cleanup: never
 
     - name: Mark Gradle as Executable

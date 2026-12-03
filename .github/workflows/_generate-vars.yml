@@ -43,8 +43,10 @@ jobs:
         shell: bash
         run: |
           runner="ubuntu-latest"
-          if [[ "$USE_SELF_RUNNER" == "true" ]] && [[ "$REPO_OWNER" == "ApexStudios-Dev" ]] && [[ "$IS_PRIVATE" == "true" || "$EVENT_NAME" != pull_request* ]]; then
-            runner="zenith"
+          if [[ "$USE_SELF_RUNNER" == "true" ]] && [[ "$REPO_OWNER" == "ApexStudios-Dev" ]]; then
+            if [[ "$IS_PRIVATE" == "true" ]] || [[ "$EVENT_NAME" != pull_request* ]] || [[ "$AUTHOR_ROLE" =~ ^(OWNER|MEMBER|COLLABORATOR)$ ]]; then
+              runner="zenith"
+            fi
           fi
           echo "runner=$runner" >> "$GITHUB_OUTPUT"
         env:
@@ -52,7 +54,7 @@ jobs:
           REPO_OWNER: ${{ github.repository_owner }}
           IS_PRIVATE: ${{ github.event.repository.private }}
           EVENT_NAME: ${{ github.event_name }}
-
+          AUTHOR_ROLE: ${{ github.event.pull_request.author_association }}
 
       - name: Print Outputs
         run: |

@@ -49,7 +49,7 @@ jobs:
       - name: Setup Gradle
         uses: ApexStudios-Dev/.github/actions/setup-gradle@master
         with:
-          use-gradle-cache: ${{ !inputs.use-self-runner }}
+          use-gradle-cache: ${{ needs.generate-vars.outputs.runner != 'zenith' }}
 
       - name: Upload PR
         uses: neoforged/action-pr-publishing/upload@v1
